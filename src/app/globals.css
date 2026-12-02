@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Access Indonesia Brand Guideline Palette (#003A74 Navy, #EC1C24 Red, #FFFFFF White) */
+  --brand-navy: #003a74;
+  --brand-navy-hover: #002852;
+  --brand-red-official: #ec1c24;
+  /* Accessible text/CTA red calibrated from official #EC1C24 to meet WCAG AA (6.09:1 with white text) */
+  --brand-primary: #c41219;
+  --brand-primary-hover: #9f0e14;
+
+  --canvas: #f5f4f0;
+  --canvas-alt: #eceae3;
+  --surface: #ffffff;
+  --ink: #151515;
+  --ink-soft: #242424;
+  --muted: #626262;
+  --muted-on-dark: #b8b5ae;
+  --border: #dddbd5;
+  --border-dark: #2c2b29;
+
+  --success: #16835d;
+  --warning: #d97706;
+  --error: #dc2626;
+  --info: #2563eb;
+
+  --radius-public: 2px;
+  --radius-admin: 8px;
+
+  --container-max: 1440px;
+  --section-spacing: clamp(64px, 8.5vw, 136px);
+  --page-gutter: clamp(20px, 5vw, 80px);
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-hover: var(--brand-navy-hover);
+  --color-brand-red: var(--brand-red-official);
+  --color-canvas: var(--canvas);
+  --color-canvas-alt: var(--canvas-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    height: auto;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  /* Accessible pointer affordance across all enabled interactive controls (R-39) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast visible focus indicator (R-32) */
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scroll unlayered overrides (must outrank utility layers) */
+html.lenis,
+html.lenis body {
+  height: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+/* Editorial typography tokens */
+.editorial-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.8vw, 6.25rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.042em;
+}
+
+.editorial-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+}
+
+.editorial-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.2vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+}
+
+.editorial-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.section-container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 12px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-public);
+  transition: top 180ms var(--ease-standard);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Native modal dialog scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(12, 12, 12, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Validate input only after user interaction (:user-invalid + fallback) */
+.access-field:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--error);
+  background-color: #fef2f2;
+}
+
+.access-field:user-valid {
+  border-color: var(--success);
+}
+
+/* Editorial scroll reveal */
+.editorial-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 620ms var(--ease-standard),
+    transform 620ms var(--ease-standard);
+}
+
+.editorial-reveal[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Accessible native <details> accordion animation (modern-web-guidance: accordion) */
+.access-accordion summary {
+  list-style: none;
+}
+
+.access-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.access-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.access-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .access-accordion details::details-content {
+    transition: block-size 280ms var(--ease-standard),
+      content-visibility 280ms var(--ease-standard),
+      display 280ms var(--ease-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .access-accordion .faq-chevron {
+    transition: rotate 200ms var(--ease-standard);
+  }
+}
+
+.access-accordion details:not([open]) .faq-chevron {
+  rotate: -90deg;
+}
+
+.access-accordion details[open] .faq-chevron {
+  rotate: 0deg;
+}
+
+/* Visually hidden helper for live announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .editorial-reveal[data-reveal-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}
