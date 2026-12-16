@@ -101,8 +101,7 @@ export async function saveUploadedFile(params: {
     payload = Buffer.from(sanitizeSvg(params.buffer.toString("utf8")), "utf8");
   }
 
-  // Local driver writes to public/uploads/<folder>/<filename>.
-  // Swap this branch to S3/R2 PutObjectCommand when STORAGE_DRIVER=s3 in production.
+  // Local-only storage (demo): writes to public/uploads/<folder>/<filename>. No S3/env needed.
   const uploadDir = path.join(process.cwd(), "public", "uploads", safeFolder);
   await fs.mkdir(uploadDir, { recursive: true });
   const targetPath = path.join(uploadDir, filename);

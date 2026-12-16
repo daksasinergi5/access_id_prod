@@ -80,7 +80,7 @@ npm run db:seed
 ## Security & Secrets
 
 - Secrets live only in local `.env` (gitignored) or deployment secret managers, never in Git or `AGENTS.md`.
-- Required env keys (structure only, see `.env.example`): `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, `STORAGE_DRIVER`, `RESEND_API_KEY`.
+- Required env keys for demo (structure only, see `.env.example`): `DATABASE_URL`, `AUTH_SECRET` (full local, no S3; optional: `NEXT_PUBLIC_SITE_URL`).
 - Enforce authentication and `requireApiPermission(...)` server-side on every `/api/admin/*` route; never trust client-side role checks alone.
 - Sanitize SVG uploads (`sanitizeSvg`) and validate MIME/size limits before writing to storage.
 

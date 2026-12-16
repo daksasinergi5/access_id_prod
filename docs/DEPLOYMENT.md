@@ -58,4 +58,4 @@ Before launching to production, sign in as Super Admin or Reviewer and verify:
 3. Verify any draft case studies (including historical dates and attendance figures) before changing status from `draft` to `published`.
 4. Upload official client logos and approved written testimonials in `/admin/clients`.
 5. Upload the final approved corporate PDF in `/admin/documents` and set it as active.
-6. Configure production `AUTH_SECRET`, `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, and Cloudflare R2/S3 credentials in `.env`.
+6. Configure demo `AUTH_SECRET` and `DATABASE_URL` in `.env` (full local: uploads live in `public/uploads`, no S3/R2 needed). Optionally set `NEXT_PUBLIC_SITE_URL` to the demo domain.
